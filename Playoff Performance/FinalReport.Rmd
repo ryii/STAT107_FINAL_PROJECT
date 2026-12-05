@@ -1,0 +1,147 @@
+---
+title: "Did Jordan, Kobe and LeBron score more in the playoffs?"
+author: "STAT107 Team 18 | Rhein Lipardo, Axcan Martinez, Ismail Ashour"
+date: "December 4, 2026"
+output: pdf_document
+geometry: margin=0.85in
+---
+
+```{r setup, include=FALSE}
+source("functions.R")
+raw <- read.csv("data/raw/statmuse_seasons.csv")
+clean <- prepare_pairs(raw)
+pairs <- clean$pairs
+results <- summarize_players(pairs)
+robustness <- summarize_scoring_robustness(pairs, read.csv("data/raw/statmuse_true_shooting.csv"))
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+```
+
+# Abstract
+
+We tested whether Michael Jordan, Kobe Bryant and LeBron James averaged more points per game (PPG) in the NBA playoffs than during the regular season of the same year. Using `r nrow(pairs)` matched player-seasons, we ran one-sided paired t-tests with Holm adjustment. The observed changes were +3.37 PPG for Jordan, +1.12 for James and 0.13 fewer for Bryant. At the 5% significance level, the evidence did not support an increase for any of the three players.
+
+# Introduction
+
+Playoff scoring is often used to judge how stars perform in elimination series. A higher playoff scoring average can reflect more playing time, more points scored per minute, or both. Comparing a player with his own regular-season baseline helps quantify how his scoring output changes as he moves into the playoffs. We also examine minutes per game, points per 36 minutes and true shooting percentage to give the scoring changes context.
+
+**Research question.** For each player, is his mean playoff PPG higher than his mean regular-season PPG across the same seasons?
+
+**Hypotheses.** Let $\mu_d$ be a player's mean season-level difference in PPG (playoffs minus regular season). For each player, the null hypothesis is $H_0: \mu_d \leq 0$, and the alternative is $H_A: \mu_d > 0$.
+
+# Data and methods
+
+The source data cover the full regular-season careers of Michael Jordan (1984–85 to 2002–03) and Kobe Bryant (1996–97 to 2015–16). LeBron James was active in 2026–27 when this report was prepared. His data cover 2003–04 through his latest completed season, 2025–26. The last playoff appearances in the analysis are 1997–98 for Jordan, 2011–12 for Bryant and 2025–26 for James.
+
+We matched each player's regular-season and playoff totals from the same NBA season. We divided points, rebounds and assists by games played and calculated the playoff-minus-regular-season difference. The analysis includes `r nrow(pairs)` matched seasons. We excluded `r nrow(clean$excluded)` regular seasons without a corresponding playoff appearance. Each season pair receives equal weight.
+
+The unit of analysis is one player-season pair. For example, a season with three playoff games and a season with twenty playoff games both contribute one difference. This weighting answers how much scoring changed in an average qualifying season. Pooling all playoff games would give longer playoff runs more influence and would answer a different question.
+
+\newpage
+
+# Statistical tests
+
+For each player, we used a one-sided paired t-test on the season-level PPG differences. We applied Holm’s adjustment across the three tests to control the risk of a false positive at the 5% level. The individual 95% confidence intervals are two-sided and unadjusted.
+
+# Scoring results
+
+```{r scoring-table}
+scoring <- data.frame(
+  Player = results$player, Seasons = results$seasons,
+  Regular = sprintf("%.2f", results$ppg_regular),
+  Playoffs = sprintf("%.2f", results$ppg_playoffs),
+  Change = sprintf("%+.2f", results$delta_ppg),
+  "95% CI" = sprintf("[%.2f, %.2f]", results$ci_low, results$ci_high),
+  "Holm p" = sprintf("%.3f", results$p_holm),
+  check.names = FALSE
+)
+knitr::kable(scoring, booktabs = TRUE,
+             caption = "Season-weighted points per game and paired scoring tests.")
+```
+
+Jordan averaged **3.37 more PPG** and scored more in 11 of 13 playoff seasons. LeBron averaged **1.12 more PPG** and scored more in 11 of 19 playoff seasons. Kobe averaged **0.13 fewer PPG**, although his scoring rose in 10 of 15 playoff seasons. The declines in his other seasons were large enough to outweigh those increases.
+
+Jordan had the smallest unadjusted one-sided p-value (0.025). After adjustment for the three tests, all p-values exceeded 0.05. Each confidence interval extends below and above zero, so the estimated changes leave room for both an increase and a decrease. Jordan’s interval is the widest. His season-to-season differences vary considerably, which limits the precision of his estimated mean increase.
+
+# Season-by-season variation
+
+```{r scoring-plot, dev="png", dpi=220, fig.width=6.4, fig.height=2.35, out.width="100%", fig.align="center"}
+plot_scoring(pairs, results)
+```
+
+Each circle represents one matched season. Diamonds show each player's mean change. The dashed line marks zero.
+
+The chart shows why the direction of the mean and the number of seasons with higher scoring can differ. Kobe’s gains are mostly small to moderate, while a few declines are larger. Jordan’s far-right point shows that a single season can pull the mean away from the center of the other seasons. The sensitivity analysis examines that point in more detail.
+
+\newpage
+
+# Rebounds, assists and playing time
+
+```{r supporting-table}
+support <- results[c("player", "delta_rpg", "delta_apg", "delta_mpg", "delta_pts36")]
+support[-1] <- lapply(support[-1], function(x) sprintf("%+.2f", x))
+names(support) <- c("Player", "Rebounds/game", "Assists/game", "Minutes/game", "Points/36 min")
+knitr::kable(support, booktabs = TRUE, caption = "Average playoff-minus-regular-season changes.")
+```
+
+All three players averaged more minutes per game and fewer points per 36 minutes in the playoffs. Jordan had the largest increase in playing time (+4.30 minutes per game), followed by LeBron (+3.93) and Kobe (+1.99). The extra minutes help put Jordan’s and LeBron’s higher scoring totals per game in context. Points per 36 minutes scales scoring to the same amount of playing time. It does not adjust for team pace or how often a player had the ball.
+
+Other box-score contributions also moved in different directions. Jordan averaged more rebounds and assists per game. LeBron averaged 1.19 more rebounds per game and 0.31 fewer assists. These measures describe different parts of each player’s postseason production.
+
+# Shooting efficiency
+
+True shooting percentage (TS%) measures scoring efficiency by including two-pointers, three-pointers and free throws. We compared the published TS% values in the same season pairs, giving each season equal weight. The changes below are in percentage points.
+
+```{r efficiency-table}
+efficiency <- data.frame(
+  Player = robustness$player,
+  Regular = sprintf("%.2f%%", robustness$mean_ts_regular),
+  Playoffs = sprintf("%.2f%%", robustness$mean_ts_playoffs),
+  Change = sprintf("%+.2f", robustness$delta_ts),
+  "Seasons with higher TS%" = paste(robustness$ts_up, results$seasons, sep = " of "),
+  check.names = FALSE
+)
+knitr::kable(efficiency, booktabs = TRUE, caption = "Season-weighted true shooting percentages.")
+```
+
+Average TS% fell for all three players. Kobe had the largest decline (1.31 percentage points), followed by LeBron (1.20) and Jordan (0.38). Jordan and LeBron scored more points per game while their average shooting efficiency declined. Scoring per game reflects how many points a player produced, scoring per 36 measures how quickly he produced them, and true shooting measures efficiency relative to attempts.
+
+These are descriptive comparisons. The available season summaries cannot determine how much of the efficiency change reflects shot selection, opponent defense, or other changes in playoff conditions.
+
+\newpage
+
+# Sensitivity to individual seasons
+
+We calculated the median paired change and recomputed each player’s mean after dropping each season in turn. The range shows the smallest and largest of these means. All seasons remain in the primary tests.
+
+```{r sensitivity-table}
+sensitivity <- data.frame(
+  Player = robustness$player,
+  "Median change" = sprintf("%+.2f", robustness$median_ppg),
+  "Leave-one-out mean range" = sprintf("[%+.2f, %+.2f]",
+    robustness$min_leave_one_out_ppg, robustness$max_leave_one_out_ppg),
+  check.names = FALSE
+)
+knitr::kable(sensitivity, booktabs = TRUE, caption = "Sensitivity of scoring changes, in points per game.")
+```
+
+Jordan’s 1985–86 season had a gain of about 21 PPG, based on 18 regular-season games and three playoff games. Omitting it lowers his mean increase from 3.37 to 1.90 PPG. Jordan and LeBron retain positive means in every single-season omission. Kobe’s mean changes sign depending on the omitted season, and his median change is positive.
+
+```{r qq-plot, dev="png", dpi=220, fig.width=6.8, fig.height=2.25, out.width="100%", fig.align="center"}
+plot_scoring_qq(pairs, results$player)
+```
+
+The Q–Q plots compare the scoring differences with a normal distribution. Jordan’s high-end point departs sharply from the reference line. That makes the size of his average gain sensitive to a short playoff run.
+
+# Conclusion and limitations
+
+**No. At the 5% significance level, the evidence does not support an increase in playoff points per game for any of the three players.** After Holm adjustment, we failed to reject each player's null hypothesis. Jordan (+3.37 PPG) and LeBron (+1.12 PPG) scored more in the observed seasons, while Kobe averaged 0.13 fewer PPG. A true increase remains possible.
+
+The tests assume independent season differences. Consecutive seasons can share roles and team conditions, and short playoff runs yield noisier estimates. Playing time, opponent quality and playoff qualification limit causal interpretation.
+
+\newpage
+
+# Data sources and verification
+
+```{r sources-appendix, results='asis'}
+cat(readLines("SOURCES.md", warn = FALSE, encoding = "UTF-8")[-1L], sep = "\n")
+```

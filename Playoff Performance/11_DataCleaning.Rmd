@@ -1,0 +1,41 @@
+---
+title: "Playoff performance data cleaning"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+source("11_DataCleaning.R")
+```
+
+## Input and validation
+
+The input contains `r nrow(raw)` rows of season totals. The input spans Jordan's and Bryant's completed careers and James's completed seasons through 2025–26. James's ongoing 2026–27 season is outside the data cutoff. Each row represents either the regular season or playoffs. The script validates the season format, uniqueness of each player-season-phase key, completeness of required columns and valid game, minute and counting-stat totals.
+
+## Match seasons
+
+The analysis matches player and season. The script checks that every playoff row has a regular-season counterpart. Rates use season totals divided by games or minutes played. For each pair, the regular-season rate is subtracted from the playoff rate. The analysis retains `r nrow(clean$pairs)` pairs.
+
+```{r counts}
+counts <- as.data.frame(table(raw$player, raw$phase))
+names(counts) <- c("Player", "Phase", "Rows")
+knitr::kable(counts)
+```
+
+## Seasons without a playoff appearance
+
+```{r excluded}
+knitr::kable(clean$excluded, row.names = FALSE)
+```
+
+The processed CSVs contain the season pairs, exclusions and player summaries. See [SOURCES.md](SOURCES.md) for the original tables.
+
+## Cross-check teammate data
+
+The Jordan contribution contains regular-season and playoff data on separate rows. We checked its game counts against the main totals, its rounded PPG against points divided by games, and its true shooting values against StatMuse after converting proportions to percentages. The LeBron contribution contains rounded PPG for both phases in each matched season. We checked those values against the main totals within the rounding tolerance of 0.05 PPG.
+
+```{r checks}
+knitr::kable(checks, col.names = c("Contribution", "Rows checked", "Result"))
+```
+
+The scoring tests use PPG computed from exact points and game totals. The supplementary efficiency analysis uses the source's published true shooting percentages matched to the same 47 player-seasons.

@@ -1,0 +1,42 @@
+---
+title: "Playoff performance visualizations"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+source("functions.R")
+pairs <- prepare_pairs(read.csv("data/raw/statmuse_seasons.csv"))$pairs
+results <- summarize_players(pairs)
+knitr::opts_chunk$set(echo = FALSE)
+```
+
+## Scoring changes by season
+
+```{r scoring, fig.width=8, fig.height=3.3, out.width="100%"}
+plot_scoring(pairs, results)
+```
+
+Circles represent individual seasons and diamonds represent player means. Values to the right of zero show higher playoff scoring.
+
+## Other measures
+
+```{r supporting, fig.width=8, fig.height=4.5, out.width="100%"}
+values <- t(as.matrix(results[c("delta_rpg", "delta_apg", "delta_mpg", "delta_pts36")]))
+rownames(values) <- c("Rebounds/game", "Assists/game", "Minutes/game", "Points/36 min")
+colnames(values) <- results$player
+par(mar = c(4, 5, 1.5, 1), las = 1)
+barplot(values, beside = TRUE, col = c("#376A86", "#899E70", "#947264", "#D0A653"),
+        ylim = c(-2, 6.2), ylab = "Playoff minus regular season",
+        legend.text = TRUE, args.legend = list(x = "top", ncol = 2, bty = "n"))
+abline(h = 0, col = "gray45")
+```
+
+Each bar is an average of the season-level differences in its own units. Points per 36 minutes adjusts scoring for playing time.
+
+## Scoring diagnostics
+
+```{r qq, fig.width=9, fig.height=3.25, out.width="100%"}
+plot_scoring_qq(pairs, results$player)
+```
+
+Each plot compares the matched-season PPG changes with normal quantiles. Departure from the reference line, especially at the high end for Jordan, shows why the paired t-test should be read alongside the median and the leave-one-season-out comparison in the report.
