@@ -1,0 +1,46 @@
+---
+title: "Michael Jordan Visualizations and Diagnostic Plots"
+output: html_document
+date: "2026-12-05"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(broom)
+```
+
+## Load Processed Results
+
+```{r load-processed}
+load("22_DataSaving_jordan.RData")
+```
+
+## Scoring Distribution by Season Type
+
+```{r plot-ppg}
+if (!exists("plot_jordan_ppg_comparison") && file.exists("../functions/03_funct_Plots_jordan.R")) {
+  source("../functions/03_funct_Plots_jordan.R")
+}
+plot_jordan_ppg_comparison(jordan_clean)
+```
+
+## Paired Season Trajectory Across Years
+
+```{r plot-paired}
+if (!exists("plot_jordan_paired_trajectory") && file.exists("../functions/03_funct_Plots_jordan.R")) {
+  source("../functions/03_funct_Plots_jordan.R")
+}
+plot_jordan_paired_trajectory(jordan_paired)
+```
+
+## Residual Diagnostic Plot for Adjusted Regression
+
+```{r plot-diagnostics}
+if (!exists("plot_jordan_model_diagnostics") && file.exists("../functions/03_funct_Plots_jordan.R")) {
+  source("../functions/03_funct_Plots_jordan.R")
+}
+plot_jordan_model_diagnostics(model_results$m2_adjusted)
+```

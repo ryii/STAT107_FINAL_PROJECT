@@ -1,0 +1,58 @@
+---
+title: "Michael Jordan Statistical Testing and Modeling"
+output: html_document
+date: "2026-12-05"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(broom)
+```
+
+## Load Cleaned Data
+
+```{r load-cleaned}
+load("12_DataSaving_jordan.RData")
+```
+
+## Hypothesis Tests for Playoff vs. Regular-Season Scoring
+
+```{r run-tests}
+if (!exists("run_jordan_playoff_tests") && file.exists("../functions/02_funct_Analysis_jordan.R")) {
+  source("../functions/02_funct_Analysis_jordan.R")
+}
+test_results <- run_jordan_playoff_tests(jordan_clean, jordan_paired)
+test_results$summary_table
+test_results$welch_t_test
+test_results$paired_t_test
+test_results$wilcox_test
+test_results$normality_checks
+```
+
+## Linear Regression Models and Assumption Diagnostics
+
+```{r fit-models}
+if (!exists("fit_jordan_scoring_models") && file.exists("../functions/02_funct_Analysis_jordan.R")) {
+  source("../functions/02_funct_Analysis_jordan.R")
+}
+model_results <- fit_jordan_scoring_models(jordan_clean)
+model_results$model_comparison
+model_results$m1_tidy
+model_results$m2_tidy
+model_results$residual_shapiro
+```
+
+## Save Processed Results
+
+```{r save-processed}
+save(
+  jordan_clean,
+  jordan_paired,
+  test_results,
+  model_results,
+  file = "22_DataSaving_jordan.RData"
+)
+```
