@@ -1,0 +1,106 @@
+player,season,phase,team,games,minutes,points,rebounds,assists
+Michael Jordan,1984-85,Regular season,CHI,82,3144,2313,534,481
+Michael Jordan,1985-86,Regular season,CHI,18,451,408,64,53
+Michael Jordan,1986-87,Regular season,CHI,82,3281,3041,430,377
+Michael Jordan,1987-88,Regular season,CHI,82,3311,2868,449,485
+Michael Jordan,1988-89,Regular season,CHI,81,3255,2633,652,650
+Michael Jordan,1989-90,Regular season,CHI,82,3197,2753,565,519
+Michael Jordan,1990-91,Regular season,CHI,82,3034,2580,492,453
+Michael Jordan,1991-92,Regular season,CHI,80,3102,2404,511,489
+Michael Jordan,1992-93,Regular season,CHI,78,3067,2541,522,428
+Michael Jordan,1994-95,Regular season,CHI,17,668,457,117,90
+Michael Jordan,1995-96,Regular season,CHI,82,3090,2491,543,352
+Michael Jordan,1996-97,Regular season,CHI,82,3106,2431,482,352
+Michael Jordan,1997-98,Regular season,CHI,82,3181,2357,475,283
+Michael Jordan,2001-02,Regular season,WAS,60,2093,1375,339,310
+Michael Jordan,2002-03,Regular season,WAS,82,3031,1640,497,311
+Michael Jordan,1984-85,Playoffs,CHI,4,171,117,23,34
+Michael Jordan,1985-86,Playoffs,CHI,3,135,131,19,17
+Michael Jordan,1986-87,Playoffs,CHI,3,128,107,21,18
+Michael Jordan,1987-88,Playoffs,CHI,10,427,363,71,47
+Michael Jordan,1988-89,Playoffs,CHI,17,718,591,119,130
+Michael Jordan,1989-90,Playoffs,CHI,16,674,587,115,109
+Michael Jordan,1990-91,Playoffs,CHI,17,689,529,108,142
+Michael Jordan,1991-92,Playoffs,CHI,22,920,759,137,127
+Michael Jordan,1992-93,Playoffs,CHI,19,783,666,128,114
+Michael Jordan,1994-95,Playoffs,CHI,10,420,315,65,45
+Michael Jordan,1995-96,Playoffs,CHI,18,733,552,89,74
+Michael Jordan,1996-97,Playoffs,CHI,19,804,590,150,91
+Michael Jordan,1997-98,Playoffs,CHI,21,872,680,107,74
+Kobe Bryant,1996-97,Regular season,LAL,71,1103,539,132,91
+Kobe Bryant,1997-98,Regular season,LAL,79,2056,1220,242,199
+Kobe Bryant,1998-99,Regular season,LAL,50,1896,996,264,190
+Kobe Bryant,1999-00,Regular season,LAL,66,2524,1485,416,323
+Kobe Bryant,2000-01,Regular season,LAL,68,2783,1938,399,338
+Kobe Bryant,2001-02,Regular season,LAL,80,3063,2019,441,438
+Kobe Bryant,2002-03,Regular season,LAL,82,3401,2461,564,481
+Kobe Bryant,2003-04,Regular season,LAL,65,2447,1557,359,330
+Kobe Bryant,2004-05,Regular season,LAL,66,2689,1819,392,398
+Kobe Bryant,2005-06,Regular season,LAL,80,3277,2832,425,360
+Kobe Bryant,2006-07,Regular season,LAL,77,3140,2430,439,413
+Kobe Bryant,2007-08,Regular season,LAL,82,3192,2323,517,441
+Kobe Bryant,2008-09,Regular season,LAL,82,2960,2201,429,399
+Kobe Bryant,2009-10,Regular season,LAL,73,2835,1970,391,365
+Kobe Bryant,2010-11,Regular season,LAL,82,2779,2078,419,388
+Kobe Bryant,2011-12,Regular season,LAL,58,2232,1616,313,264
+Kobe Bryant,2012-13,Regular season,LAL,78,3013,2133,433,469
+Kobe Bryant,2013-14,Regular season,LAL,6,177,83,26,38
+Kobe Bryant,2014-15,Regular season,LAL,35,1207,782,199,197
+Kobe Bryant,2015-16,Regular season,LAL,66,1863,1161,247,184
+Kobe Bryant,1996-97,Playoffs,LAL,9,133,74,11,11
+Kobe Bryant,1997-98,Playoffs,LAL,11,220,96,21,16
+Kobe Bryant,1998-99,Playoffs,LAL,8,315,158,55,37
+Kobe Bryant,1999-00,Playoffs,LAL,22,857,465,98,97
+Kobe Bryant,2000-01,Playoffs,LAL,16,694,471,116,97
+Kobe Bryant,2001-02,Playoffs,LAL,19,833,506,111,87
+Kobe Bryant,2002-03,Playoffs,LAL,12,531,385,61,62
+Kobe Bryant,2003-04,Playoffs,LAL,22,973,539,104,121
+Kobe Bryant,2005-06,Playoffs,LAL,7,314,195,44,36
+Kobe Bryant,2006-07,Playoffs,LAL,5,215,164,26,22
+Kobe Bryant,2007-08,Playoffs,LAL,21,863,633,119,117
+Kobe Bryant,2008-09,Playoffs,LAL,23,940,695,123,126
+Kobe Bryant,2009-10,Playoffs,LAL,23,923,671,138,126
+Kobe Bryant,2010-11,Playoffs,LAL,10,354,228,34,33
+Kobe Bryant,2011-12,Playoffs,LAL,12,476,360,58,52
+LeBron James,2003-04,Regular season,CLE,79,3122,1654,432,465
+LeBron James,2004-05,Regular season,CLE,80,3388,2175,588,577
+LeBron James,2005-06,Regular season,CLE,79,3361,2478,556,521
+LeBron James,2006-07,Regular season,CLE,78,3190,2132,526,470
+LeBron James,2007-08,Regular season,CLE,75,3027,2250,592,539
+LeBron James,2008-09,Regular season,CLE,81,3054,2304,613,587
+LeBron James,2009-10,Regular season,CLE,76,2966,2258,554,651
+LeBron James,2010-11,Regular season,MIA,79,3063,2111,590,554
+LeBron James,2011-12,Regular season,MIA,62,2326,1683,492,387
+LeBron James,2012-13,Regular season,MIA,76,2877,2036,610,551
+LeBron James,2013-14,Regular season,MIA,77,2902,2089,533,488
+LeBron James,2014-15,Regular season,CLE,69,2493,1743,416,511
+LeBron James,2015-16,Regular season,CLE,76,2709,1920,565,514
+LeBron James,2016-17,Regular season,CLE,74,2795,1954,639,646
+LeBron James,2017-18,Regular season,CLE,82,3026,2251,709,747
+LeBron James,2018-19,Regular season,LAL,55,1937,1505,465,454
+LeBron James,2019-20,Regular season,LAL,67,2316,1698,525,684
+LeBron James,2020-21,Regular season,LAL,45,1504,1126,346,350
+LeBron James,2021-22,Regular season,LAL,56,2084,1695,459,349
+LeBron James,2022-23,Regular season,LAL,55,1954,1590,457,375
+LeBron James,2023-24,Regular season,LAL,71,2504,1822,518,589
+LeBron James,2024-25,Regular season,LAL,70,2444,1710,546,575
+LeBron James,2025-26,Regular season,LAL,60,1989,1256,364,432
+LeBron James,2005-06,Playoffs,CLE,13,604,400,105,76
+LeBron James,2006-07,Playoffs,CLE,20,893,501,161,159
+LeBron James,2007-08,Playoffs,CLE,13,552,366,102,99
+LeBron James,2008-09,Playoffs,CLE,14,580,494,128,102
+LeBron James,2009-10,Playoffs,CLE,11,460,320,102,84
+LeBron James,2010-11,Playoffs,MIA,21,922,497,176,123
+LeBron James,2011-12,Playoffs,MIA,23,983,697,224,129
+LeBron James,2012-13,Playoffs,MIA,23,960,596,193,152
+LeBron James,2013-14,Playoffs,MIA,20,763,548,141,95
+LeBron James,2014-15,Playoffs,CLE,20,844,601,226,169
+LeBron James,2015-16,Playoffs,CLE,21,822,552,200,160
+LeBron James,2016-17,Playoffs,CLE,18,744,591,164,141
+LeBron James,2017-18,Playoffs,CLE,22,922,748,200,198
+LeBron James,2019-20,Playoffs,LAL,21,762,580,226,184
+LeBron James,2020-21,Playoffs,LAL,6,224,140,43,48
+LeBron James,2022-23,Playoffs,LAL,16,619,392,158,104
+LeBron James,2023-24,Playoffs,LAL,5,204,139,34,44
+LeBron James,2024-25,Playoffs,LAL,5,204,127,45,28
+LeBron James,2025-26,Playoffs,LAL,10,384,232,67,73

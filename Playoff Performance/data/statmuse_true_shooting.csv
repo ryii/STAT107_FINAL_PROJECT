@@ -1,0 +1,106 @@
+player,season,phase,ts_pct
+Michael Jordan,1984-85,Regular season,59.2
+Michael Jordan,1985-86,Regular season,53.3
+Michael Jordan,1986-87,Regular season,56.2
+Michael Jordan,1987-88,Regular season,60.3
+Michael Jordan,1988-89,Regular season,61.4
+Michael Jordan,1989-90,Regular season,60.6
+Michael Jordan,1990-91,Regular season,60.5
+Michael Jordan,1991-92,Regular season,57.9
+Michael Jordan,1992-93,Regular season,56.4
+Michael Jordan,1994-95,Regular season,49.3
+Michael Jordan,1995-96,Regular season,58.2
+Michael Jordan,1996-97,Regular season,56.7
+Michael Jordan,1997-98,Regular season,53.3
+Michael Jordan,2001-02,Regular season,46.8
+Michael Jordan,2002-03,Regular season,49.1
+Michael Jordan,1984-85,Playoffs,56.5
+Michael Jordan,1985-86,Playoffs,58.4
+Michael Jordan,1986-87,Playoffs,52.9
+Michael Jordan,1987-88,Playoffs,59.8
+Michael Jordan,1988-89,Playoffs,60.2
+Michael Jordan,1989-90,Playoffs,59.2
+Michael Jordan,1990-91,Playoffs,60.0
+Michael Jordan,1991-92,Playoffs,57.1
+Michael Jordan,1992-93,Playoffs,55.3
+Michael Jordan,1994-95,Playoffs,55.7
+Michael Jordan,1995-96,Playoffs,56.4
+Michael Jordan,1996-97,Playoffs,52.4
+Michael Jordan,1997-98,Playoffs,54.5
+Kobe Bryant,1996-97,Regular season,54.4
+Kobe Bryant,1997-98,Regular season,54.8
+Kobe Bryant,1998-99,Regular season,54.9
+Kobe Bryant,1999-00,Regular season,54.6
+Kobe Bryant,2000-01,Regular season,55.2
+Kobe Bryant,2001-02,Regular season,54.4
+Kobe Bryant,2002-03,Regular season,55.0
+Kobe Bryant,2003-04,Regular season,55.1
+Kobe Bryant,2004-05,Regular season,56.3
+Kobe Bryant,2005-06,Regular season,55.9
+Kobe Bryant,2006-07,Regular season,58.0
+Kobe Bryant,2007-08,Regular season,57.6
+Kobe Bryant,2008-09,Regular season,56.1
+Kobe Bryant,2009-10,Regular season,54.5
+Kobe Bryant,2010-11,Regular season,54.8
+Kobe Bryant,2011-12,Regular season,52.7
+Kobe Bryant,2012-13,Regular season,57.0
+Kobe Bryant,2013-14,Regular season,50.5
+Kobe Bryant,2014-15,Regular season,47.7
+Kobe Bryant,2015-16,Regular season,46.9
+Kobe Bryant,1996-97,Playoffs,54.3
+Kobe Bryant,1997-98,Playoffs,50.1
+Kobe Bryant,1998-99,Playoffs,50.2
+Kobe Bryant,1999-00,Playoffs,51.7
+Kobe Bryant,2000-01,Playoffs,55.5
+Kobe Bryant,2001-02,Playoffs,51.1
+Kobe Bryant,2002-03,Playoffs,53.1
+Kobe Bryant,2003-04,Playoffs,50.6
+Kobe Bryant,2005-06,Playoffs,58.7
+Kobe Bryant,2006-07,Playoffs,56.1
+Kobe Bryant,2007-08,Playoffs,57.7
+Kobe Bryant,2008-09,Playoffs,56.4
+Kobe Bryant,2009-10,Playoffs,56.7
+Kobe Bryant,2010-11,Playoffs,53.6
+Kobe Bryant,2011-12,Playoffs,52.5
+LeBron James,2003-04,Regular season,48.8
+LeBron James,2004-05,Regular season,55.4
+LeBron James,2005-06,Regular season,56.8
+LeBron James,2006-07,Regular season,55.2
+LeBron James,2007-08,Regular season,56.8
+LeBron James,2008-09,Regular season,59.1
+LeBron James,2009-10,Regular season,60.4
+LeBron James,2010-11,Regular season,59.4
+LeBron James,2011-12,Regular season,60.5
+LeBron James,2012-13,Regular season,64.0
+LeBron James,2013-14,Regular season,64.9
+LeBron James,2014-15,Regular season,57.7
+LeBron James,2015-16,Regular season,58.8
+LeBron James,2016-17,Regular season,61.9
+LeBron James,2017-18,Regular season,62.1
+LeBron James,2018-19,Regular season,58.8
+LeBron James,2019-20,Regular season,57.7
+LeBron James,2020-21,Regular season,60.2
+LeBron James,2021-22,Regular season,61.9
+LeBron James,2022-23,Regular season,58.3
+LeBron James,2023-24,Regular season,63.0
+LeBron James,2024-25,Regular season,60.4
+LeBron James,2025-26,Regular season,59.4
+LeBron James,2005-06,Playoffs,55.7
+LeBron James,2006-07,Playoffs,51.6
+LeBron James,2007-08,Playoffs,52.5
+LeBron James,2008-09,Playoffs,61.8
+LeBron James,2009-10,Playoffs,60.7
+LeBron James,2010-11,Playoffs,56.3
+LeBron James,2011-12,Playoffs,57.6
+LeBron James,2012-13,Playoffs,58.5
+LeBron James,2013-14,Playoffs,66.8
+LeBron James,2014-15,Playoffs,48.7
+LeBron James,2015-16,Playoffs,58.5
+LeBron James,2016-17,Playoffs,64.9
+LeBron James,2017-18,Playoffs,61.9
+LeBron James,2019-20,Playoffs,64.7
+LeBron James,2020-21,Playoffs,56.4
+LeBron James,2022-23,Playoffs,58.4
+LeBron James,2023-24,Playoffs,63.7
+LeBron James,2024-25,Playoffs,60.1
+LeBron James,2025-26,Playoffs,55.0
