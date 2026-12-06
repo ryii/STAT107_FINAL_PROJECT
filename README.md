@@ -21,7 +21,8 @@ determine PPG at full precision for the report.
 
 ## Reproduce the analysis
 
-Download and extract the ZIP [here](<./Playoff_Performance .zip>). and open R or RStudio in the `Playoff_Performance` folder.
+Download and extract the ZIP [here](<./Playoff_Performance .zip>). Make sure it is the zip file and not the regular git folder.
+Open R or RStudio in the `Playoff_Performance` folder.
 Run `source("11_DataCleaning.R")` to recreate all processed CSVs with base R.
 Run `source("00_requirements.R")` and then `source("render_all.R")` to rebuild
 the reports. Report rendering needs Pandoc and PDF rendering needs LaTeX.
